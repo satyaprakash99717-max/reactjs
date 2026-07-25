@@ -7,6 +7,8 @@ import Register from "./pages/Register";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Services from "./pages/Services";
+import Profiles from "./pages/Profiles";
+import AppointmentBooking from "./pages/appointmentBooking";
 
  const router = createBrowserRouter([
   {
@@ -37,6 +39,12 @@ import Services from "./pages/Services";
       {
         path: "contact",
         element: <Contact />,
+      },{
+        path: "profiles",
+        element: <Profiles />,
+      },{
+        path: "appointment-booking",
+        element: <AppointmentBooking />,
       },
       {
         path: "not",

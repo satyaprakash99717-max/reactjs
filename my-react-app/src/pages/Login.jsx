@@ -1,6 +1,49 @@
-import React from "react";
+import { Home } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
+import useAuth from "../hook/useAuth";
 
-export default function LoginPage() {
+
+const initState = {
+  email: "",
+  password: "",
+}
+
+const Login = () => {
+
+  const { login } = useAuth();
+
+  const navigate = useNavigate();
+
+  const [formData, setFormData] = useState(initState);
+
+  const handleInpChange = (e) => {
+
+    const { name, value} = e.target;
+    console.log(name, value);
+
+    setFormData({ ...formData, [name]: value });
+  };
+
+  useEffect(() => {
+    console.log(formData);
+    
+  },[formData]);
+
+  const submitHandler = (e) => {
+  e.preventDefault();
+
+  const success = login(formData);
+
+  if (success) {
+    toast.success("Login successful");
+    navigate("/");
+  } else {
+    toast.error("Invalid email or password");
+  }
+};
+
   return (
     <div className="min-h-screen w-full bg-[#f5f1ea] p-3">
       <div className="mx-auto flex min-h-[calc(100vh-1.5rem)] overflow-hidden rounded-2xl shadow-[0_0_0_1px_rgba(0,0,0,0.03),0_20px_50px_rgba(0,0,0,0.12)]">
@@ -63,7 +106,7 @@ export default function LoginPage() {
 
         {/* Right panel */}
         <div className="flex w-full lg:w-1/2 items-center justify-center bg-[#f7f4ee] px-6 py-10">
-          <div className="w-full max-w-[670px]">
+          <div className="w-full max-w-[670px] " >
             <div className="mb-8">
               <div className="text-[17px] tracking-[0.38em] text-[#7f7a73]">
                 WELCOME BACK
@@ -112,12 +155,15 @@ export default function LoginPage() {
               <div className="h-px flex-1 bg-[#ddd7ce]" />
             </div>
 
-            <div className="space-y-7">
+            <form className="space-y-7" onSubmit={submitHandler} >
               <div>
                 <label className="mb-3 block text-[21px] text-[#26221f]">Email</label>
                 <input
                   type="email"
-                  defaultValue="you@hospital.org"
+                  name="email"
+                  required="email is required"
+                  value={formData.email}
+                  onChange={handleInpChange}
                   className="w-full rounded-[16px] border border-[#e4ded5] bg-[#f9f6f1] px-6 py-5 text-[19px] text-[#6b655d] outline-none placeholder:text-[#8f887f] shadow-[0_1px_0_rgba(255,255,255,0.8),0_4px_14px_rgba(0,0,0,0.04)]"
                 />
               </div>
@@ -126,23 +172,27 @@ export default function LoginPage() {
                 <label className="mb-3 block text-[21px] text-[#26221f]">Password</label>
                 <input
                   type="password"
-                  defaultValue="password"
+                  name="password"
+                  required="password is required"
+                  value={formData.password}
+                  onChange={handleInpChange}
                   className="w-full rounded-[16px] border border-[#e4ded5] bg-[#f9f6f1] px-6 py-5 text-[19px] text-[#6b655d] outline-none placeholder:text-[#8f887f] shadow-[0_1px_0_rgba(255,255,255,0.8),0_4px_14px_rgba(0,0,0,0.04)]"
                 />
               </div>
 
-              <button className="flex w-full items-center justify-center gap-3 rounded-[16px] bg-[#224f3e] py-5 text-[22px] font-medium text-white shadow-[0_14px_22px_rgba(34,79,62,0.28)]">
+              <button  type="submit" className="flex w-full items-center justify-center gap-3 rounded-[16px] bg-[#224f3e] py-5 text-[22px] font-medium text-white shadow-[0_14px_22px_rgba(34,79,62,0.28)]" >
                 Sign in
                 <span className="text-[26px] leading-none">→</span>
               </button>
 
               <div className="text-center text-[21px] text-[#8b857d]">
-                New here? <span className="font-medium text-[#2c2c2c]">Create an account</span>
+                New here? <a href="/register" className="font-medium text-[#2c2c2c]">Create an account</a>
               </div>
-            </div>
+            </form>
           </div>
         </div>
       </div>
     </div>
   );
 }
+export default Login;

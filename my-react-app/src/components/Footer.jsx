@@ -21,6 +21,7 @@ const Footer = () => {
                 </svg>
               <span className="ml-2 self-center text-2xl font-semibold whitespace-nowrap dark:text-white">
                    Instant Care
+                   {/* <img src="https://picsum.photos/seed/jockey5/600/800" alt="" className="ml-2" /> */}
               </span>
             </a>
           </div>
@@ -32,7 +33,7 @@ const Footer = () => {
               <ul className="text-gray-500 dark:text-gray-400 font-medium">
                 <li className="mb-4">
                   <a
-                    src="./favicon.svg"
+                    src="https://picsum.photos/seed/jockey5/600/800"
                     className="hover:underline"
                   >
                     Instant Care
@@ -141,7 +142,7 @@ const Footer = () => {
               <svg
                 className="w-4 h-4"
                 aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
+                xmlns="https://picsum.photos/seed/jockey5/600/800"
                 fill="currentColor"
                 viewBox="0 0 20 17"
               >
@@ -195,7 +196,7 @@ const Footer = () => {
         </div>
       </div>
     </footer>
-  );
+  )
 };
 
 export default Footer;
